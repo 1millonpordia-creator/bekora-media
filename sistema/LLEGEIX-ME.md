@@ -36,7 +36,12 @@ La gent passava els vídeos en mig segon perquè semblaven anuncis. Ara:
 - Altres dades verificades disponibles (BrightLocal 2026, EUA, 1.002 enquestats): 68% només usa negocis amb 4 estrelles o més; 31% només amb 4,5 o més; 85% és més propens a usar un negoci després de llegir bones ressenyes i les negatives en fan enrere el 77%; el consumidor mitjà consulta 6 webs de ressenyes. Ull: la quota de Google com a font de ressenyes va baixar del 83% (2025) al 71% (2026). Verificar sempre a la font abans d'usar-les.
 
 ## Límit de Metricool (pla gratuït)
-20 publicacions al mes EN TOTAL, cada xarxa compta a part; els esborranys no compten. Tota la resta es dona a en Jordi per pujar a mà (SendUserFile + text i hora).
+20 publicacions al mes EN TOTAL, cada xarxa compta a part; els esborranys no compten.
+REPARTIMENT (decidit per en Jordi, 30-11-2026): 10 Instagram + 10 TikTok al mes, TOT per Metricool.
+Cada dia de publicació, el MATEIX vídeo surt a les dues xarxes a les 18:00 (IG en català sense veu, TikTok en castellà amb veu).
+Dies fixos de cada mes (més seguits al principi, i n'hi ha fins a final de mes): 1, 3, 5, 8, 11, 14, 17, 20, 24, 28.
+La tasca de dimarts fa i programa els vídeos dels dies d'aquesta llista que caiguin entre avui (si encara no són les 18:00) i el dilluns vinent (normalment 2 o 3 vídeos).
+Abans de programar, compta les publicacions del mes per xarxa (PUBLISHED + PENDING). Mai més de 10 per xarxa. Si no hi caben, el vídeo es dona a en Jordi per pujar a mà (SendUserFile + text i hora).
 
 ## Errors coneguts
 - No TRIAL_REEL (el compte no té prou seguidors): type REEL.
