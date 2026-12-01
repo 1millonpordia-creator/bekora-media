@@ -166,4 +166,28 @@ t5:{seg:[
  {flash:1,sfx:'rise',fx:[[0.1,'boom'],[1.4,'ding'],[1.7,'ding'],[2.0,'ding']],key:{es:['bekora.'],ca:['bekora.']},cap:{es:'Hasta que Núria llegó a Bekora. Aquí puedes tener una web para recibir encargos a cualquier hora.',ca:'Fins que la Núria va arribar a Bekora. Aquí pots tenir una web per rebre encàrrecs a qualsevol hora.'}},
  {fx:[[0.1,'cheer']],key:{es:['noche.'],ca:['nit.']},cap:{es:'Ahora los encargos llegan hasta de noche.',ca:'Ara els encàrrecs arriben fins i tot de nit.'}},
  {fx:[[0.5,'pop']],cap:{es:'¿Y si te buscan de noche?',ca:'I si et busquen de nit?'}}]}
+,t6:{seg:[
+ {fx:[[0.1,'pop'],[0.3,'buzz']],key:{es:['todo.'],ca:['tot.']},cap:{es:'Marc lo ha probado todo para llenar su gimnasio. Todo.',ca:'En Marc ho ha provat tot per omplir el gimnàs. Tot.'}},
+ {fx:[[0.1,'pop'],[2.0,'boom'],[2.3,'fail']],key:{es:['gigante'],ca:['gegant']},cap:{es:'Primero: levantar una pesa gigante en la calle, para hacerse notar.',ca:'Primer: aixecar una pesa gegant al carrer, per fer-se notar.'}},
+ {fx:[[0.2,'wind'],[1.6,'fail']],key:{es:['llovió.'],ca:['va','ploure.']},cap:{es:'Después, clases de spinning en la acera. Llovió.',ca:'Després, classes de spinning a la vorera. Va ploure.'}},
+ {fx:[[0.3,'pop'],[0.6,'pop'],[0.9,'pop'],[1.2,'pop'],[1.6,'buzz']],key:{es:['mapa.'],ca:['mapa.']},cap:{es:'Pero cuando alguien busca gimnasio cerca, el de Marc ni sale en el mapa.',ca:'Però quan algú busca gimnàs a prop, el d’en Marc ni surt al mapa.'}},
+ {flash:1,sfx:'rise',fx:[[0.1,'boom'],[1.4,'ding'],[1.7,'ding'],[2.0,'ding']],key:{es:['bekora.','google'],ca:['bekora.','google']},cap:{es:'Hasta que llegó a Bekora. Aquí puedes tener tu web, salir en Google y recibir clases de prueba por WhatsApp.',ca:'Fins que va arribar a Bekora. Aquí pots tenir la teva web, sortir a Google i rebre classes de prova per WhatsApp.'}},
+ {fx:[[0.1,'cheer']],key:{es:['seco.'],ca:['sec.']},cap:{es:'Ahora la sala está llena. Y él, seco.',ca:'Ara la sala és plena. I ell, sec.'}},
+ {fx:[[0.5,'pop']],cap:{es:'¿Y tú, qué has probado ya?',ca:'I tu, què has provat ja?'}}]},
+t7:{seg:[
+ {fx:[[0.05,'scratch']],key:{es:['yo.'],ca:['jo.']},cap:{es:'Sí, soy yo. Seguramente te preguntas cómo he llegado hasta aquí.',ca:'Sí, sóc jo. Segurament et preguntes com he arribat fins aquí.'}},
+ {fx:[[0.05,'scratch'],[0.4,'pop'],[0.75,'pop'],[1.1,'pop'],[1.45,'pop']],key:{es:['eternos.'],ca:['eterns.']},cap:{es:'Rebobinemos. Jaume recibía los pedidos en audios eternos.',ca:'Rebobinem. En Jaume rebia les comandes en àudios eterns.'}},
+ {fx:[[1.3,'boom'],[1.6,'fail']],key:{es:['equivocaba'],ca:['equivocava']},cap:{es:'Lo apuntaba en papel... y se equivocaba de pedido.',ca:'Ho apuntava en paper... i s’equivocava de comanda.'}},
+ {fx:[[0.3,'boom'],[0.9,'scratch']],key:{es:['suelo.'],ca:['terra.']},cap:{es:'Y un día, todo se fue al suelo.',ca:'I un dia, tot se’n va anar a terra.'}},
+ {flash:1,sfx:'rise',fx:[[0.1,'boom'],[1.4,'ding'],[1.7,'ding'],[2.0,'ding']],key:{es:['bekora.','whatsapp,'],ca:['bekora.','whatsapp,']},cap:{es:'Hasta que llegó a Bekora. Aquí puedes tener una web con tus productos y recibir los pedidos por WhatsApp, por escrito y claros.',ca:'Fins que va arribar a Bekora. Aquí pots tenir una web amb els teus productes i rebre els encàrrecs per WhatsApp, per escrit i clars.'}},
+ {fx:[[0.4,'ding'],[0.75,'ding'],[1.1,'ding'],[1.45,'ding']],key:{es:['pie.'],ca:['dempeus.']},cap:{es:'Ahora cada pedido llega claro. Y Jaume, de pie.',ca:'Ara cada comanda arriba clara. I en Jaume, dempeus.'}},
+ {fx:[[0.5,'pop']],cap:{es:'¿Y tus pedidos, llegan claros?',ca:'I les teves comandes, arriben clares?'}}]},
+t8:{seg:[
+ {fx:[[0.1,'pop']],key:{es:['cinco','segundos'],ca:['cinc','segons']},cap:{es:'Tienes cinco segundos para encontrar el horario de la autoescuela de Anna. Cinco, cuatro, tres...',ca:'Tens cinc segons per trobar l’horari de l’autoescola de l’Anna. Cinc, quatre, tres...'}},
+ {fx:[[0.05,'buzz']],key:{es:['caducadas.'],ca:['caducades.']},cap:{es:'¡Tiempo! Solo hay fotos de coches y ofertas caducadas.',ca:'Temps! Només hi ha fotos de cotxes i ofertes caducades.'}},
+ {fx:[[0.2,'pop'],[0.6,'pop'],[1.0,'pop'],[1.4,'pop']],key:{es:['otra','vez.'],ca:['altra.']},cap:{es:'Así que Anna repite lo mismo al teléfono, una y otra vez.',ca:'Així que l’Anna repeteix el mateix al telèfon, una vegada i una altra.'}},
+ {fx:[[0.3,'steps']],key:{es:['otra'],ca:['altra']},cap:{es:'Y el alumno se apunta en otra autoescuela.',ca:'I l’alumne s’apunta a una altra autoescola.'}},
+ {flash:1,sfx:'rise',fx:[[0.1,'boom'],[1.4,'ding'],[1.7,'ding'],[2.0,'ding']],key:{es:['bekora.','gratis.'],ca:['bekora.','gratis.']},cap:{es:'Hasta que llegó a Bekora. Aquí puedes tener una web con precios, horarios e inscripción por WhatsApp. Y la pruebas diez días gratis.',ca:'Fins que va arribar a Bekora. Aquí pots tenir una web amb preus, horaris i inscripció per WhatsApp. I la proves 10 dies gratis.'}},
+ {fx:[[0.1,'swish'],[0.6,'cheer']],key:{es:['segundo.'],ca:['segon.']},cap:{es:'Ahora el horario se encuentra en un segundo. Y el coche no para.',ca:'Ara l’horari es troba en un segon. I el cotxe no para.'}},
+ {fx:[[0.5,'pop']],cap:{es:'¿Y tu horario, se encuentra en cinco segundos?',ca:'I el teu horari, es troba en cinc segons?'}}]}
 };
