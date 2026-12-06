@@ -44,6 +44,12 @@ Dies fixos de cada mes (més seguits al principi, i n'hi ha fins a final de mes)
 La tasca de dimarts fa i programa els vídeos dels dies d'aquesta llista que caiguin entre avui (si encara no són les 18:00) i el dilluns vinent (normalment 2 o 3 vídeos).
 Abans de programar, compta les publicacions del mes per xarxa (PUBLISHED + PENDING). Mai més de 10 per xarxa. Si no hi caben, el vídeo es dona a en Jordi per pujar a mà (SendUserFile + text i hora).
 
+## Històries d'Instagram (des del 6-12-2026)
+Les històries NO van per Metricool (gastarien el límit de 10). Les puja en Jordi a mà des de l'app, que a més permet posar adhesius d'enquesta i pregunta (Metricool no ho pot fer).
+Per a cada dia de publicació: 1 història 1080x1920 (JPG, o MP4 de 5-8 s amb el ganxo del vídeo) amb el ganxo en gran i "Nou vídeo al perfil". Sense emojis, català.
+1 cop per setmana: 1 història interactiva (fons de color de la marca + pregunta) i el text de l'enquesta o pregunta que hi ha de posar en Jordi.
+Noms: "dd-mm historia - Instagram.jpg/.mp4". S'envien amb SendUserFile i a l'informe es diu quin dia i hora pujar-les (el dia del vídeo, a les 18:05, quan ja ha sortit el reel).
+
 ## Errors coneguts
 - No TRIAL_REEL (el compte no té prou seguidors): type REEL.
 - Carrusels de TikTok en JPG (no PNG).
