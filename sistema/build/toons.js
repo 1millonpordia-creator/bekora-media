@@ -330,3 +330,198 @@ TOON.t8=[
  // 6 · final
  (lt,du)=>({svg:H.endCard(lt,'#FFE680',H.T({es:['¿Tu horario','se encuentra','en 5 segundos?'],ca:['El teu horari','es troba','en 5 segons?']}),anna({x:540,y:1350,s:.9,t:lt,expr:'happy',mouth:'talk',armR:-60})), capTop:1650})
 ];})();
+
+// ===== ajudants nous (t9+) =====
+H.hairCurly=c=>[-180,-160,-140,-120,-100,-80,-60,-40,-20,0].map(a=>`<circle cx="${Math.cos(a*Math.PI/180)*100}" cy="${Math.sin(a*Math.PI/180)*100-6}" r="38" fill="${c}"/>`).join('');
+H.rank=(x,y,n,k,c='#16171B')=>k<=0?'':`<g transform="translate(${x},${y}) rotate(-8) scale(${H.sp(k)})"><circle r="115" fill="${c}" stroke="#16171B" stroke-width="8"/><text x="-4" y="-38" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="40" fill="#fff">Nº</text><text y="72" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="130" fill="#fff">${n}</text></g>`;
+H.dog=o=>{const s=o.s||1,t=o.t||0,wag=Math.sin(t*14)*22,talk=o.talk?Math.abs(Math.sin(t*11))*18:0,C=o.c||'#D9954A',E=o.ear||'#8A5A2B';
+ return `<g transform="translate(${o.x},${o.y}) scale(${s*(o.flip?-1:1)},${s})">
+ <g transform="translate(110,-90) rotate(${-40+wag})"><rect x="-12" y="-110" width="24" height="110" rx="12" fill="${C}" stroke="#16171B" stroke-width="6"/></g>
+ <ellipse cx="0" cy="-110" rx="130" ry="120" fill="${C}" stroke="#16171B" stroke-width="7"/><ellipse cx="0" cy="-80" rx="70" ry="80" fill="#FFF1DC"/>
+ <ellipse cx="-70" cy="-10" rx="44" ry="22" fill="${C}" stroke="#16171B" stroke-width="6"/><ellipse cx="70" cy="-10" rx="44" ry="22" fill="${C}" stroke="#16171B" stroke-width="6"/>
+ <g transform="translate(0,-300)">
+  <ellipse cx="-118" cy="10" rx="42" ry="92" fill="${E}" stroke="#16171B" stroke-width="6" transform="rotate(${18+Math.sin(t*3)*4} -118 -60)"/>
+  <ellipse cx="118" cy="10" rx="42" ry="92" fill="${E}" stroke="#16171B" stroke-width="6" transform="rotate(${-18-Math.sin(t*3)*4} 118 -60)"/>
+  <circle r="125" fill="${C}" stroke="#16171B" stroke-width="7"/><ellipse cx="0" cy="55" rx="80" ry="${58+talk*.5}" fill="#FFF1DC"/>
+  <g transform="translate(-45,-25)"><ellipse rx="22" ry="26" fill="#fff"/><circle cx="${(o.look||0)*6}" cy="4" r="12" fill="#16171B"/></g>
+  <g transform="translate(45,-25)"><ellipse rx="22" ry="26" fill="#fff"/><circle cx="${(o.look||0)*6}" cy="4" r="12" fill="#16171B"/></g>
+  <ellipse cx="0" cy="25" rx="28" ry="20" fill="#16171B"/>
+  ${o.mouth==='big'?`<path d="M-36 58 Q0 110 36 58Z" fill="#16171B"/><path d="M-16 80 Q0 100 16 80" fill="#E8574A"/>`:`<path d="M-30 ${60} Q0 ${76+talk} 30 60" stroke="#16171B" stroke-width="7" fill="${talk>4?'#16171B':'none'}" stroke-linecap="round"/>`}
+  ${o.tongue?`<ellipse cx="10" cy="${92+talk}" rx="16" ry="22" fill="#FF6B8A" stroke="#16171B" stroke-width="4"/>`:''}
+ </g>${o.extra||''}</g>`};
+H.cat=o=>{const s=o.s||1,t=o.t||0,m=o.messy||0,C=o.c||'#9A9CA6',cut=o.cut,tail=Math.sin(t*4)*18;
+ const spikes=n=>Array.from({length:n},(_,i)=>{const a=-Math.PI+i*Math.PI*2/n;const r=112+(i%2?55:8)*m;return `${Math.cos(a)*r},${Math.sin(a)*r}`}).join(' ');
+ const fur=m>0?`<polygon points="${spikes(22)}" fill="${C}" stroke="#16171B" stroke-width="6" transform="translate(0,-280)" ${cut?'clip-path="url(#catcut)"':''}/>`:'';
+ return `<g transform="translate(${o.x},${o.y}) scale(${s})"><defs><clipPath id="catcut"><rect x="-260" y="-260" width="260" height="520"/></clipPath></defs>
+ <path d="M90 -40 Q220 ${-80+tail} 170 ${-220+tail}" stroke="#16171B" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M90 -40 Q220 ${-80+tail} 170 ${-220+tail}" stroke="${C}" stroke-width="28" fill="none" stroke-linecap="round"/>
+ <ellipse cx="0" cy="-100" rx="110" ry="110" fill="${C}" stroke="#16171B" stroke-width="7"/>
+ ${fur}
+ <g transform="translate(0,-280)">
+  <path d="M-95 -50 L-80 -150 L-20 -95Z M95 -50 L80 -150 L20 -95Z" fill="${C}" stroke="#16171B" stroke-width="6" stroke-linejoin="round"/>
+  <circle r="105" fill="${C}" stroke="#16171B" stroke-width="7"/>
+  <g transform="translate(-40,-10)"><ellipse rx="22" ry="${o.angry?14:26}" fill="#D8F06A"/><rect x="-4" y="-14" width="8" height="28" rx="4" fill="#16171B"/></g>
+  <g transform="translate(40,-10)"><ellipse rx="22" ry="${o.angry?14:26}" fill="#D8F06A"/><rect x="-4" y="-14" width="8" height="28" rx="4" fill="#16171B"/></g>
+  ${o.angry?`<path d="M-66 -44 L-18 -28 M66 -44 L18 -28" stroke="#16171B" stroke-width="8" stroke-linecap="round"/>`:''}
+  <path d="M-12 26 L12 26 L0 40Z" fill="#FF8FA3"/><path d="M0 40 Q-16 58 -30 46 M0 40 Q16 58 30 46" stroke="#16171B" stroke-width="5" fill="none"/>
+  <path d="M-40 34 H-120 M-40 44 L-115 64 M40 34 H120 M40 44 L115 64" stroke="#16171B" stroke-width="4"/>
+  ${o.bow?`<g transform="translate(0,96)"><path d="M0 0 L-50 -26 L-50 26Z M0 0 L50 -26 L50 26Z" fill="${o.bow}" stroke="#16171B" stroke-width="5"/><circle r="12" fill="${o.bow}" stroke="#16171B" stroke-width="5"/></g>`:''}
+ </g>${o.extra||''}</g>`};
+H.pxHeart=(x,y,on,k=1)=>`<g transform="translate(${x},${y}) scale(${k})">${[[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]].map(p=>`<rect x="${p[0]*12-42}" y="${p[1]*12-36}" width="12" height="12" fill="${on?'#FF3B5C':'#3A3358'}"/>`).join('')}</g>`;
+H.hud=(lives,label,lose=-1,lk=0)=>`<rect x="0" y="140" width="1080" height="150" fill="#000" opacity=".35"/>${[0,1,2].map(i=>{const on=i<lives||(i===lose&&lk<1);const sc=i===lose?1+.6*Math.sin(Math.min(1,lk)*Math.PI):1;return H.pxHeart(110+i*110,220,on&&!(i===lose&&lk>.5),sc)}).join('')}
+ <text x="1000" y="240" text-anchor="end" font-family="Mono" font-weight="800" font-size="54" fill="#FFE600">${label}</text>`;
+
+// ===== t9 · Ferreteria de la Rosa (ganxo: rànquing TOP 3 errors, "la 1 fa mal") =====
+(function(){
+const BR='#C8553D',STL='#5C6B7A';
+const pencil=`<g transform="translate(96,-40) rotate(-30)"><rect x="-8" y="-70" width="16" height="90" fill="#FFC93C" stroke="#16171B" stroke-width="4"/><path d="M-8 20 L0 40 L8 20Z" fill="#F2C9A5" stroke="#16171B" stroke-width="4"/></g>`;
+const rosa=o=>H.person(Object.assign({skin:'#E8B894',shirt:BR,apron:STL,pants:'#2D3142',hair:H.hairCurly('#8A8F98'),hat:pencil},o));
+const cli=o=>H.person(Object.assign({skin:'#C68B59',shirt:'#3BB273',pants:'#2D3142',hair:H.hairShort('#1E1E1E')},o));
+const wrench=`<g transform="translate(0,150) rotate(-25)"><rect x="-13" y="-120" width="26" height="140" rx="12" fill="#AEB7C2" stroke="#16171B" stroke-width="5"/><path d="M-40 -120 Q-46 -180 -10 -190 L-10 -150 L10 -150 L10 -190 Q46 -180 40 -120Z" fill="#AEB7C2" stroke="#16171B" stroke-width="5" stroke-linejoin="round"/></g>`;
+const drawers=(lt,go)=>Array.from({length:30},(_,i)=>{const cx=120+(i%6)*150,cy=570+Math.floor(i/6)*130;const k=go?H.P(lt,.3+((i*7)%30)*.04,.8+((i*7)%30)*.04):0;const dx=k*(i%2?1:-1)*(200+(i*53)%300),dy=k*k*700-k*200;
+ return `<g transform="translate(${cx+dx},${cy+dy}) rotate(${k*(i%3-1)*200})"><rect x="-65" y="-55" width="130" height="110" rx="10" fill="${['#E7D3C0','#D9C2AC'][i%2]}" stroke="#16171B" stroke-width="5"/><rect x="-22" y="-8" width="44" height="16" rx="8" fill="#16171B"/></g>`}).join('');
+const clock=(lt)=>`<g transform="translate(940,290)"><circle r="80" fill="#fff" stroke="#16171B" stroke-width="8"/><path d="M0 0 L0 -55" stroke="#16171B" stroke-width="8" stroke-linecap="round" transform="rotate(${lt*720})"/><path d="M0 0 L0 -38" stroke="${BR}" stroke-width="10" stroke-linecap="round" transform="rotate(${lt*120})"/></g>`;
+const box=(lt)=>{const k=H.sp(H.P(lt,.1,.7));return `<g transform="translate(540,${H.lerp(-400,1380,k)})"><rect x="-330" y="-560" width="660" height="560" rx="14" fill="#C9965E" stroke="#16171B" stroke-width="9"/><rect x="-40" y="-560" width="80" height="560" fill="#E8C27A" opacity=".8"/><path d="M-330 -560 L-250 -650 L410 -650 L330 -560Z" fill="#B5824C" stroke="#16171B" stroke-width="9" stroke-linejoin="round"/><path d="M-220 -420 L-220 -320 M-250 -390 L-220 -420 L-190 -390" stroke="#16171B" stroke-width="10" fill="none" stroke-linecap="round"/></g>`};
+const screw=(x,y,k)=>k<=0?'':`<g transform="translate(${x},${y}) scale(${H.sp(k)})"><circle r="70" fill="#fff" stroke="#16171B" stroke-width="7"/><g transform="rotate(20)"><rect x="-6" y="-24" width="12" height="44" fill="#9AA5B1" stroke="#16171B" stroke-width="3"/><rect x="-16" y="-30" width="32" height="10" rx="4" fill="#9AA5B1" stroke="#16171B" stroke-width="3"/></g></g>`;
+TOON.t9=[
+ // 0 · ganxo: TOP 3
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#F3EDE6"/>${H.ground('#E2D3C3',1380)}
+   ${[[620,'3',180,'#E2B07A'],[780,'2',260,'#AEB7C2'],[940,'1',360,'#FFC93C']].map(p=>`<g transform="translate(${p[0]-80},${1380-p[2]})"><rect width="160" height="${p[2]}" fill="${p[3]}" stroke="#16171B" stroke-width="7"/><text x="80" y="110" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="96" fill="#16171B">${p[1]}</text></g>`).join('')}
+   ${rosa({x:330,y:1450,s:.95,t:lt,expr:'angry',mouth:'talk',armR:-150,hold:wrench})}
+   ${H.stk(540,300,H.T({es:'TOP 3 ERRORES',ca:'TOP 3 ERRORS'}),BR,'#fff',.6+.4*H.P(lt,0,.25),-4,62)}
+   ${lt>du*.6?H.stk(760,560,H.T({es:'EL 1 DUELE',ca:'L’1 FA MAL'}),'#FFC93C','#16171B',H.P(lt,du*.6,du*.6+.3),6,50):''}`, shake:lt>du*.6&&lt<du*.6+.25?10:0}),
+ // 1 · nº3: calaixos
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#F7F1EA"/>${H.ground('#E2D3C3',1380)}${drawers(lt,true)}${clock(lt)}
+   ${rosa({x:540,y:1460,s:.8,t:lt*1.6,expr:'shock',mouth:'o',armL:150+Math.sin(lt*18)*25,armR:-150-Math.sin(lt*18)*25})}
+   ${H.rank(150,300,'3',H.P(lt,0,.25),BR)}
+   ${lt>du*.55?H.stk(560,450,H.T({es:'UNA ETERNIDAD',ca:'UNA ETERNITAT'}),'#16171B','#fff',H.P(lt,du*.55,du*.55+.3),-3,44):''}`, capTop:1560}),
+ // 2 · nº2: ningú sap l'horari
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#EEF1F4"/>
+   ${H.phone({x:700,y:860,s:1.05,r:4,screen:`<rect x="-150" y="-300" width="300" height="170" fill="#E2D3C3"/><text y="-200" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="30" fill="#16171B">${H.T({es:'Ferretería',ca:'Ferreteria'})}</text><text y="-160" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="30" fill="#16171B">Rosa</text>
+     <text x="-125" y="-70" font-family="Inst" font-weight="700" font-size="30" fill="#16171B">${H.T({es:'Sábado:',ca:'Dissabte:'})}</text>
+     <text y="60" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="${90+Math.sin(lt*8)*8}" fill="#E8574A">???</text>
+     <rect x="-125" y="130" width="250" height="60" rx="14" fill="#F1F1F1"/><rect x="-125" y="205" width="180" height="60" rx="14" fill="#F1F1F1"/>`})}
+   ${cli({x:260,y:1460,s:.8,t:lt,expr:'neutral',mouth:'flat',armL:165,armR:-165,look:1})}
+   ${H.rank(150,300,'2',H.P(lt,0,.25),STL)}
+   ${H.bubble(320,640,H.T({es:'¿Abre o no abre?',ca:'Obre o no obre?'}),H.P(lt,.6,.9),38)}`}),
+ // 3 · nº1: caixa gegant, cargol petit
+ (lt,du)=>{const op=lt>du*.5;return {svg:`<rect width="1080" height="1920" fill="#FFF4E8"/>${H.ground('#EBD5BD',1380)}${box(lt)}
+   ${cli({x:900,y:1470,s:.6,t:lt,expr:op?'shock':'neutral',mouth:op?'shock':'flat',look:-1,armR:-120})}
+   ${op?H.stk(540,560,H.T({es:'¿¿ESTO??',ca:'AIXÒ??'}),'#E8574A','#fff',H.P(lt,du*.5,du*.5+.3),5,62):''}
+   ${screw(540,1000,op?H.P(lt,du*.5,du*.5+.3):0)}
+   ${H.rank(150,300,'1',H.P(lt,0,.25),'#E8574A')}`, shake:lt>.55&&lt<.8?12:0}},
+ // 4 · punt crític
+ (lt,du)=>({svg:H.critical(lt,H.web('Ferre Rosa',H.T({es:['Horario','Productos','¿Lo tienes?'],ca:['Horari','Productes','El tens?']}),H.P(lt,1.4,2.2),'#F4B9A8'),
+   rosa({x:870,y:1420,s:.6,t:lt,expr:'happy',mouth:'big',armL:150,armR:-150}))}),
+ // 5 · "el tinc"
+ (lt,du)=>{const k=H.io(H.P(lt,du*.5,du));return {svg:`<rect width="1080" height="1920" fill="#EEF7F0"/>${H.ground('#CFE6D6',1380)}
+   ${H.phone({x:330,y:780,s:.85,r:-4,screen:`<rect x="-150" y="-300" width="300" height="600" fill="#ECE5DD"/>
+     ${lt>.3?`<rect x="-135" y="-270" width="220" height="70" rx="18" fill="#fff"/><text x="-120" y="-226" font-family="Inst" font-weight="700" font-size="24" fill="#16171B">${H.T({es:'¿Tienes esta pieza?',ca:'Tens aquesta peça?'})}</text>`:''}
+     ${lt>.8?`<g transform="translate(20,-170)"><rect width="115" height="115" rx="14" fill="#DCF8C6" stroke="#16171B" stroke-width="3"/><g transform="translate(58,58) rotate(20)"><rect x="-8" y="-34" width="16" height="64" fill="#9AA5B1" stroke="#16171B" stroke-width="3"/><rect x="-22" y="-42" width="44" height="14" rx="4" fill="#9AA5B1" stroke="#16171B" stroke-width="3"/></g></g>`:''}
+     ${lt>1.2?`<rect x="-15" y="-35" width="150" height="70" rx="18" fill="#DCF8C6"/><text x="60" y="10" text-anchor="middle" font-family="Inst" font-weight="700" font-size="28" fill="#16171B">${H.T({es:'¡Lo tengo!',ca:'El tinc!'})}</text>`:''}`})}
+   ${rosa({x:760,y:1460,s:.75,t:lt,expr:'happy',mouth:'big',armR:-130,armL:20})}
+   ${cli({x:H.lerp(-150,520,k),y:1470,s:.6,t:lt,walk:k>0&&k<1,expr:'happy',mouth:'smile'})}
+   ${H.stk(540,280,H.T({es:'LO TENGO',ca:'EL TINC'}),'#5EE08F','#16171B',H.P(lt,1.2,1.5),-4,64)}`}},
+ // 6 · final
+ (lt,du)=>({svg:H.endCard(lt,'#F4B9A8',H.T({es:['¿Cuál','de las tres','te pasa a ti?'],ca:['Quina','de les tres','et passa a tu?']}),rosa({x:540,y:1350,s:.9,t:lt,expr:'happy',mouth:'talk',armR:-60})), capTop:1650})
+];})();
+
+// ===== t10 · Botiga d'animals de la Clara (ganxo: narrador inesperat, parla el gos) =====
+(function(){
+const PL='#8E3B6E',AM='#F7C873';
+const clara=o=>H.person(Object.assign({skin:'#F2C9A5',shirt:PL,apron:AM,pants:'#2D3142',hair:H.hairLong('#E0A050')},o));
+const sra=o=>H.person(Object.assign({skin:'#8D5A3B',shirt:'#4DA3FF',pants:'#6D4C7D',hair:H.hairBun('#1E1E1E')},o));
+const paws=Array.from({length:10},(_,i)=>{const x=(i*233)%1000+40,y=(i*157)%1300+200;return `<g transform="translate(${x},${y}) rotate(${i*37})" opacity=".12"><ellipse cy="14" rx="26" ry="22" fill="${PL}"/>${[-24,-8,8,24].map((d,j)=>`<circle cx="${d}" cy="${-14-(j%3?6:0)}" r="9" fill="${PL}"/>`).join('')}</g>`}).join('');
+const foam=lt=>Array.from({length:16},(_,i)=>{const y=1180-((lt*120+i*40)%380),x=380+(i*67)%320+Math.sin(lt*3+i)*14;return `<circle cx="${x}" cy="${y}" r="${18+(i%4)*8}" fill="#fff" stroke="#BFD8F0" stroke-width="4"/>`}).join('');
+const notif=(lt)=>{const n=Math.min(99,Math.floor(lt*28));return `<g transform="translate(880,620) rotate(${Math.sin(lt*40)*8})">${H.phone({x:0,y:0,s:.42,screen:`<rect x="-150" y="-300" width="300" height="600" fill="#fff"/>${[0,1,2,3].map(i=>`<rect x="-125" y="${-250+i*130}" width="250" height="100" rx="20" fill="#F3E3EE"/>`).join('')}`})}<g transform="translate(70,-140)"><circle r="54" fill="#E8574A" stroke="#16171B" stroke-width="5"/><text y="16" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="${n>9?38:46}" fill="#fff">${n>=99?'+99':n}</text></g></g>`};
+const scis=`<g transform="translate(0,150) rotate(30)"><circle cx="-18" cy="40" r="20" fill="none" stroke="#E8574A" stroke-width="8"/><circle cx="18" cy="40" r="20" fill="none" stroke="#E8574A" stroke-width="8"/><path d="M-8 22 L14 -60 M8 22 L-14 -60" stroke="#9AA5B1" stroke-width="10" stroke-linecap="round"/></g>`;
+TOON.t10=[
+ // 0 · ganxo: parla el gos
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#FFF4E0"/>${paws}
+   ${H.dog({x:540,y:1420,s:1.55,t:lt,talk:true,look:Math.sin(lt*2)*.6})}
+   ${H.stk(540,280,H.T({es:'HABLA EL PERRO',ca:'PARLA EL GOS'}),PL,'#fff',.6+.4*H.P(lt,0,.25),-4,60)}
+   ${lt>du*.55?H.stk(780,520,H.T({es:'PROBLEMA',ca:'PROBLEMA'}),'#FFC93C','#16171B',H.P(lt,du*.55,du*.55+.3),7,50):''}`}),
+ // 1 · banyant gossos, missatges que s'acumulen
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#EAF4FB"/>${H.ground('#CFE3F2',1380)}
+   ${H.dog({x:540,y:1240,s:.55,t:lt,look:-1,c:'#B8B8B8',ear:'#7A7A7A'})}
+   <path d="M320 1180 H760 L720 1390 H360Z" fill="#fff" stroke="#16171B" stroke-width="9" stroke-linejoin="round"/>${foam(lt)}
+   ${clara({x:240,y:1460,s:.78,t:lt*1.5,expr:'neutral',mouth:'flat',armR:-70+Math.sin(lt*16)*25,look:1})}
+   ${notif(lt)}
+   ${H.stk(540,280,H.T({es:'SIN CONTESTAR',ca:'SENSE CONTESTAR'}),'#E8574A','#fff',H.P(lt,du*.4,du*.4+.3),-4,52)}`, capTop:1560}),
+ // 2 · la clienta i el gat esbullat
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#FFF0F5"/>${H.ground('#F2D5E2',1380)}
+   ${sra({x:330,y:1460,s:.8,t:lt,expr:lt>du*.55?'angry':'neutral',mouth:lt>du*.55?'flat':'smile',armR:-100,look:1})}
+   ${H.phone({x:330,y:520,s:.55,r:-6,screen:`<rect x="-150" y="-300" width="300" height="600" fill="#ECE5DD"/><rect x="-60" y="-260" width="200" height="110" rx="22" fill="#DCF8C6"/><text x="40" y="-215" text-anchor="middle" font-family="Inst" font-weight="700" font-size="30" fill="#16171B">${H.T({es:'¿Hora para',ca:'Hora per'})}</text><text x="40" y="-178" text-anchor="middle" font-family="Inst" font-weight="700" font-size="30" fill="#16171B">${H.T({es:'mi gato?',ca:'al meu gat?'})}</text>
+     ${lt>.8?`<text x="-110" y="0" font-family="Unbounded" font-weight="700" font-size="60" fill="#9A9CA6">${'...'.slice(0,1+Math.floor(lt*3)%3)}</text>`:''}`})}
+   ${H.cat({x:780,y:1440,s:.9,t:lt,messy:.9,angry:lt>du*.55})}
+   ${lt>du*.55?H.stk(560,1000,H.T({es:'NADIE CONTESTA',ca:'NINGÚ CONTESTA'}),'#16171B','#fff',H.P(lt,du*.55,du*.55+.3),-3,48):''}`}),
+ // 3 · el gat es talla el pèl sol
+ (lt,du)=>{const c=lt>du*.45;return {svg:`<rect width="1080" height="1920" fill="#F3EEF8"/>${H.ground('#E0D6EC',1380)}
+   <rect x="160" y="420" width="380" height="560" rx="190" fill="#DDEFFB" stroke="#16171B" stroke-width="9"/>
+   ${H.cat({x:640,y:1420,s:1.05,t:lt,messy:1,cut:c,extra:`<g transform="translate(-190,-430) scale(1.3)">${scis}</g>`})}
+   ${c?Array.from({length:8},(_,i)=>{const k=H.P(lt,du*.45+i*.05,du);return `<path d="M${560+i*20} ${1000+k*360} l18 -22" stroke="#9A9CA6" stroke-width="10" stroke-linecap="round" opacity="${1-k*.5}"/>`}).join(''):''}
+   ${H.dog({x:170,y:1480,s:.38,t:lt,mouth:'big',tongue:true,look:1})}
+   ${c?H.stk(560,300,H.T({es:'DESASTRE',ca:'DESASTRE'}),'#E8574A','#fff',H.P(lt,du*.45,du*.45+.3),5,72):''}`, shake:c&&lt<du*.45+.25?14:0}},
+ // 4 · punt crític
+ (lt,du)=>({svg:H.critical(lt,H.web('Pets Clara',H.T({es:['Servicios','Reservar','Tienda'],ca:['Serveis','Reservar','Botiga']}),H.P(lt,1.4,2.2),AM),
+   clara({x:870,y:1420,s:.6,t:lt,expr:'happy',mouth:'big',armL:150,armR:-150}))}),
+ // 5 · agenda al dia, el gat recupera la dignitat
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#FFF4E0"/>${paws}${H.ground('#F2DDB6',1380)}
+   <g transform="translate(540,620) rotate(-3)"><rect x="-300" y="-230" width="600" height="420" rx="24" fill="#fff" stroke="#16171B" stroke-width="8"/><rect x="-300" y="-230" width="600" height="90" rx="24" fill="${PL}"/><text y="-170" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="40" fill="#fff">${H.T({es:'RESERVAS',ca:'RESERVES'})}</text>
+    ${[0,1,2,3,4,5,6,7].map(i=>{const on=lt>.3+i*.18;return `<rect x="${-260+(i%4)*135}" y="${-110+Math.floor(i/4)*140}" width="115" height="115" rx="16" fill="${on?'#5EE08F':'#F1F1F1'}" stroke="#16171B" stroke-width="5"/>${on?`<path d="M${-238+(i%4)*135} ${-52+Math.floor(i/4)*140} l22 24 l40 -48" stroke="#16171B" stroke-width="9" fill="none" stroke-linecap="round"/>`:''}`}).join('')}</g>
+   ${clara({x:540,y:1460,s:.7,t:lt,expr:'happy',mouth:'big',armL:150,armR:-150})}
+   ${H.cat({x:860,y:1440,s:.55,t:lt,bow:'#FF6B9A'})}${H.dog({x:210,y:1450,s:.45,t:lt,mouth:'big',tongue:true})}
+   ${H.stk(540,260,H.T({es:'AGENDA AL DÍA',ca:'AGENDA AL DIA'}),'#5EE08F','#16171B',H.P(lt,.2,.5),-4,58)}${H.confetti(lt,30,[PL,AM,'#5EE08F'])}`}),
+ // 6 · final
+ (lt,du)=>({svg:H.endCard(lt,AM,H.T({es:['¿Quién contesta','tus mensajes?'],ca:['Qui contesta','els teus','missatges?']}),clara({x:420,y:1350,s:.85,t:lt,expr:'happy',mouth:'talk',armR:-60})+H.dog({x:800,y:1370,s:.42,t:lt,mouth:'big',tongue:true,look:-1})), capTop:1650})
+];})();
+
+// ===== t11 · Electricista d'en Sergi (ganxo: videojoc, "NIVELL 1" amb vides) =====
+(function(){
+const IN='#2A1F5C',YE='#FFE600';
+const helmet=`<path d="M-112 -40 Q-110 -150 0 -150 Q110 -150 112 -40Z" fill="${YE}" stroke="#16171B" stroke-width="6"/><rect x="-126" y="-52" width="252" height="24" rx="12" fill="${YE}" stroke="#16171B" stroke-width="6"/>`;
+const sergi=o=>H.person(Object.assign({skin:'#C68B59',shirt:'#FF8A00',apron:'#3D2C8D',pants:'#3D2C8D',hair:H.hairShort('#2B2B2B'),hat:helmet},o));
+const pau=o=>H.person(Object.assign({skin:'#F2C9A5',shirt:'#7FB7FF',pants:'#7FB7FF',hair:H.hairShort('#C68B59')},o));
+const vei=o=>H.person(Object.assign({skin:'#E0AC7E',shirt:'#FFB3C7',pants:'#2D3142',hair:H.hairBun('#9A9CA6')},o));
+const candle=`<g transform="translate(0,150)"><rect x="-14" y="-60" width="28" height="70" rx="6" fill="#fff" stroke="#16171B" stroke-width="4"/><path d="M0 -62 Q-14 -84 0 -110 Q14 -84 0 -62Z" fill="#FFB020"/></g>`;
+const night=(lt)=>`<rect width="1080" height="1920" fill="${IN}"/>${Array.from({length:16},(_,i)=>`<rect x="${(i*173)%1080}" y="${(i*97)%600+200}" width="8" height="8" fill="#fff" opacity="${.3+.7*Math.abs(Math.sin(lt*3+i))}"/>`).join('')}`;
+const glow=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFB020" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="#FFB020" opacity=".18"/>`;
+const bulb=(x,y,lt,on)=>`<g transform="translate(${x},${y}) rotate(${Math.sin(lt*2)*8})"><path d="M0 -300 V-60" stroke="#16171B" stroke-width="6"/><circle r="60" fill="${on?YE:'#5B527F'}" stroke="#16171B" stroke-width="7"/><rect x="-26" y="-80" width="52" height="30" fill="#9AA5B1" stroke="#16171B" stroke-width="5"/></g>`;
+const house=(x,y,on)=>`<g transform="translate(${x},${y})"><path d="M-260 0 V-320 L0 -520 L260 -320 V0Z" fill="${on?'#FFF1D6':'#3B3170'}" stroke="#16171B" stroke-width="9" stroke-linejoin="round"/>${[[-150,-260],[60,-260],[-150,-130]].map(w=>`<rect x="${w[0]}" y="${w[1]}" width="90" height="90" fill="${on?YE:'#1A1440'}" stroke="#16171B" stroke-width="7"/>`).join('')}<rect x="60" y="-150" width="90" height="150" fill="#8C5A3C" stroke="#16171B" stroke-width="7"/></g>`;
+TOON.t11=[
+ // 0 · ganxo: NIVELL 1
+ (lt,du)=>({svg:`${night(lt)}${H.ground('#1A1440',1380)}${bulb(780,520,lt,Math.floor(lt*9)%5===0)}${glow(380,1000,240)}
+   ${pau({x:380,y:1460,s:.85,t:lt,expr:'shock',mouth:'o',armR:-30,hold:candle,look:1})}
+   ${H.hud(3,H.T({es:'NIVEL 1',ca:'NIVELL 1'}))}
+   ${H.stk(540,420,H.T({es:'SIN LUZ',ca:'SENSE LLUM'}),YE,'#16171B',.6+.4*H.P(lt,0,.25),-4,72)}`}),
+ // 1 · fanal: número inexistent
+ (lt,du)=>{const l=lt>du*.6;return {svg:`${night(lt)}${H.ground('#1A1440',1380)}
+   <g transform="translate(760,1380)"><rect x="-16" y="-1000" width="32" height="1000" fill="#4A4470" stroke="#16171B" stroke-width="6"/><path d="M0 -1000 Q0 -1060 -90 -1060" stroke="#4A4470" stroke-width="26" fill="none"/><ellipse cx="-110" cy="-1040" rx="60" ry="26" fill="${YE}" opacity=".9"/>
+    <g transform="translate(0,-620) rotate(4)"><rect x="-100" y="-120" width="200" height="240" fill="#fff" stroke="#16171B" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="19" fill="#16171B">${H.T({es:'ELECTRICISTA',ca:'ELECTRICISTA'})}</text>${[0,1,2,3,4].map(i=>`<rect x="${-90+i*38}" y="40" width="28" height="80" fill="#fff" stroke="#16171B" stroke-width="3"/>`).join('')}</g></g>
+   ${pau({x:330,y:1460,s:.8,t:lt,expr:l?'sad':'neutral',mouth:l?'sad':'flat',armR:-140,hold:H.phone({x:0,y:150,s:.22,screen:`<rect x="-150" y="-300" width="300" height="600" fill="${l?'#E8574A':'#fff'}"/>`}),look:1})}
+   ${H.hud(l?2:3,H.T({es:'NIVEL 1',ca:'NIVELL 1'}),2,l?H.P(lt,du*.6,du*.6+.5):0)}
+   ${l?H.stk(400,620,H.T({es:'NO EXISTE',ca:'NO EXISTEIX'}),'#E8574A','#fff',H.P(lt,du*.6,du*.6+.3),-5,56):''}`, shake:l&&lt<du*.6+.25?10:0}},
+ // 2 · el veí no en sap res
+ (lt,du)=>{const l=lt>du*.6;return {svg:`${night(lt)}${H.ground('#1A1440',1380)}
+   <rect x="520" y="560" width="440" height="520" fill="#3B3170" stroke="#16171B" stroke-width="9"/><rect x="560" y="600" width="360" height="440" fill="#FFF1D6" stroke="#16171B" stroke-width="7"/>
+   <g clip-path="url(#win11)"><defs><clipPath id="win11"><rect x="560" y="600" width="360" height="440"/></clipPath></defs>${vei({x:740,y:1180,s:.75,t:lt,expr:'neutral',mouth:'flat',armL:160,armR:-160})}</g>
+   ${pau({x:270,y:1460,s:.8,t:lt,expr:l?'sad':'happy',mouth:l?'sad':'talk',armR:-30,hold:candle,look:1})}${glow(270,1000,200)}
+   ${H.bubble(740,460,H.T({es:'Ni idea...',ca:'Ni idea...'}),H.P(lt,.5,.8),44)}
+   ${H.hud(l?1:2,H.T({es:'NIVEL 1',ca:'NIVELL 1'}),1,l?H.P(lt,du*.6,du*.6+.5):0)}`, shake:l&&lt<du*.6+.25?10:0}},
+ // 3 · GAME OVER i en Sergi esperant
+ (lt,du)=>{const juggle=[0,1,2].map(i=>{const a=lt*5+i*2.1;return bulb(540+Math.cos(a)*150,980-Math.abs(Math.sin(a))*220+300,lt,false).replace('M0 -300 V-60','M0 0 V0')}).join('');
+  return {svg:`<rect width="1080" height="1920" fill="#120D2E"/>${H.ground('#1F1848',1380)}
+   <g transform="translate(540,480) scale(${H.sp(H.P(lt,0,.3))})"><text text-anchor="middle" font-family="Mono" font-weight="800" font-size="130" fill="#FF3B5C"><tspan x="0" y="0">GAME</tspan><tspan x="0" y="130">OVER</tspan></text></g>
+   ${H.hud(0,H.T({es:'NIVEL 1',ca:'NIVELL 1'}))}
+   ${lt>du*.35?sergi({x:540,y:1460,s:.72,t:lt,expr:'sad',mouth:'flat',armL:150+Math.sin(lt*10)*20,armR:-150-Math.cos(lt*10)*20})+juggle:''}
+   ${lt>du*.45?H.stk(540,860,H.T({es:'Y SERGI, ESPERANDO',ca:'I EN SERGI, ESPERANT'}),'#fff','#16171B',H.P(lt,du*.45,du*.45+.3),-3,40):''}`, capTop:1560}},
+ // 4 · punt crític
+ (lt,du)=>({svg:H.critical(lt,H.web('Sergi Elec',H.T({es:['Servicios','Urgencias','Presupuesto'],ca:['Serveis','Urgències','Pressupost']}),H.P(lt,1.4,2.2),'#FFE066'),
+   sergi({x:870,y:1420,s:.6,t:lt,expr:'happy',mouth:'big',armL:150,armR:-150}))}),
+ // 5 · nivell superat
+ (lt,du)=>({svg:`<rect width="1080" height="1920" fill="#BFE6FF"/>${H.ground('#8FD18F',1380)}${house(540,1380,lt>.3)}
+   ${pau({x:230,y:1470,s:.62,t:lt,expr:'happy',mouth:'big',armR:-150,armL:30})}${sergi({x:860,y:1470,s:.62,t:lt,expr:'happy',mouth:'big',armL:150,armR:-40})}
+   ${H.hud(3,H.T({es:'NIVEL 2',ca:'NIVELL 2'}))}
+   ${H.stk(540,420,H.T({es:'NIVEL SUPERADO',ca:'NIVELL SUPERAT'}),YE,'#16171B',H.P(lt,.3,.6),-4,56)}${H.confetti(lt,40,[YE,'#FF8A00','#3D2C8D'])}`}),
+ // 6 · final
+ (lt,du)=>({svg:H.endCard(lt,'#FFF27A',H.T({es:['¿Y a ti, te','encuentran','a la primera?'],ca:['I a tu, et','troben','a la primera?']}),sergi({x:540,y:1350,s:.9,t:lt,expr:'happy',mouth:'talk',armR:-60})), capTop:1650})
+];})();
